@@ -1,0 +1,290 @@
+/* -----------------------------------
+   THEME VARIABLES (LIGHT + DARK)
+----------------------------------- */
+:root {
+  --bg: #F4E9D8;
+  --text: #0A2E2E;
+  --card-bg: #ffffff;
+  --accent: #E6A860;
+  --nav-bg: #0A2E2E;
+  --nav-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+
+  --radius: 15px;
+  --transition: 0.4s ease;
+}
+
+/* DARK THEME */
+.dark-theme {
+  --bg: #0B0F10;
+  --text: #F7EFE6;
+  --card-bg: #151A1C;
+  --accent: #E6A860;
+  --nav-bg: #111;
+  --nav-text: #E6E6E6;
+  --shadow: rgba(255, 255, 255, 0.08);
+}
+
+/* -----------------------------------
+   GLOBAL STYLES
+----------------------------------- */
+* {
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* -----------------------------------
+   NAVBAR
+----------------------------------- */
+nav {
+  background: var(--nav-bg) !important;
+}
+
+.nav-link {
+  color: var(--nav-text) !important;
+  margin-left: 10px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent) !important;
+}
+
+.navbar-brand {
+  color: var(--nav-text) !important;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+/* -----------------------------------
+   HERO SECTION
+----------------------------------- */
+.hero {
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 40px;
+  border-radius: var(--radius);
+  text-align: center;
+  color: white;
+}
+
+.btn-gold {
+  background: var(--accent);
+  color: black;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  opacity: 0.8;
+}
+
+/* -----------------------------------
+   PAGE HERO
+----------------------------------- */
+.page-hero {
+  height: 35vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.page-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.page-hero h1 {
+  position: relative;
+  z-index: 10;
+  color: white;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* -----------------------------------
+   CARDS / SECTIONS
+----------------------------------- */
+.card {
+  background: var(--card-bg);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.card-body {
+  color: var(--text);
+}
+
+/* -----------------------------------
+   TEAM GRID
+----------------------------------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+}
+
+.team-item img {
+  height: 260px;
+  object-fit: cover;
+}
+
+/* -----------------------------------
+   TABLE
+----------------------------------- */
+.table-dark th {
+  background: var(--nav-bg) !important;
+  color: var(--nav-text) !important;
+}
+
+.hours-table tr:nth-child(even) {
+  background: var(--card-bg);
+}
+
+/* -----------------------------------
+   SEARCH BAR
+----------------------------------- */
+.search-bar {
+  border-radius: var(--radius);
+  padding: 12px;
+  border: 2px solid var(--accent);
+}
+
+/* -----------------------------------
+   GALLERY
+----------------------------------- */
+.gallery-img {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery-img:hover {
+  transform: scale(1.03);
+}
+
+/* -----------------------------------
+   FILTER BUTTONS
+----------------------------------- */
+.filter-btn {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  margin: 5px;
+}
+
+.filter-btn:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* -----------------------------------
+   CONTACT FORM
+----------------------------------- */
+.contact-form input,
+.contact-form textarea {
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+}
+
+.error-text {
+  font-size: 0.85rem;
+  color: red;
+}
+
+.strength-bar {
+  height: 8px;
+  background: #bbb;
+  border-radius: 8px;
+}
+
+/* -----------------------------------
+   ADMIN TABLE
+----------------------------------- */
+#productTable td,
+#productTable th {
+  vertical-align: middle;
+}
+
+/* -----------------------------------
+   FOOTER
+----------------------------------- */
+.footer {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 25px 0;
+  text-align: center;
+}
+
+/* -----------------------------------
+   DARK/LIGHT THEME TOGGLE BUTTON
+----------------------------------- */
+.theme-toggle {
+  position: fixed;
+  bottom: 35px;
+  right: 35px;
+  width: 55px;
+  height: 55px;
+  background: var(--accent);
+  color: black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px var(--shadow);
+  transition: 0.3s;
+  z-index: 9999;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* -----------------------------------
+   RESPONSIVE
+----------------------------------- */
+@media (max-width: 768px) {
+  .hero {
+    height: 60vh;
+  }
+  .hero-content {
+    padding: 30px;
+  }
+}
